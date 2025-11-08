@@ -1,0 +1,45 @@
+[project]
+name = "hw-8-lavrentev-nikita"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Nikita Lavrentev",email = "nikita.lavrentyev@mysky.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.121.0",
+    "uvicorn[standard]==0.38.0",
+    "black==24.10.0",
+    "pydantic-extra-types==2.0.0",
+    "phonenumbers>=9.0.18,<10.0.0",
+    "email-validator>=2.3.0,<3.0.0"
+]
+
+[tool.poetry]
+packages = [{include = "hw_8_lavrentev_nikita", from = "src"}]
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
